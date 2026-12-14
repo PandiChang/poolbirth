@@ -1,0 +1,487 @@
+{
+  "$defs": {
+    "sourcedNullableNumber": {
+      "properties": {
+        "fetched_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "fetched_at"
+      ],
+      "type": "object"
+    },
+    "sourcedNumber": {
+      "properties": {
+        "fetched_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "fetched_at"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Every numeric field is wrapped in SourcedValue: no source, no card (PLAN quality gate).",
+  "properties": {
+    "alerts": {
+      "items": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "reserve_drop",
+              "authority_change",
+              "price_spike"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "anchor": {
+      "properties": {
+        "hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "memo_tx_signature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_anchored",
+            "anchored_devnet",
+            "anchored_mainnet"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "hash",
+        "memo_tx_signature"
+      ],
+      "type": "object"
+    },
+    "card_id": {
+      "description": "sha256 of canonical card body; also the memo-anchor payload",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "impersonation": {
+      "description": "Same-symbol pools via CoinGecko search; verdict must list its basis (age/reserve/coingecko_coin_id), never a bare label",
+      "properties": {
+        "basis": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "largest_reserve_usd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "oldest_pool_created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "same_symbol_pool_count": {
+          "type": "integer"
+        },
+        "verdict": {
+          "enum": [
+            "likely_original",
+            "likely_copycat",
+            "insufficient_evidence"
+          ]
+        }
+      },
+      "required": [
+        "verdict",
+        "basis",
+        "same_symbol_pool_count"
+      ],
+      "type": "object"
+    },
+    "market": {
+      "description": "CoinGecko onchain (megafilter/new_pools with Analyst key; GeckoTerminal free feed as fallback, source field must say which)",
+      "properties": {
+        "fdv_usd": {
+          "$ref": "#/$defs/sourcedNullableNumber"
+        },
+        "market_cap_usd": {
+          "$ref": "#/$defs/sourcedNullableNumber"
+        },
+        "price_change_pct_h1": {
+          "$ref": "#/$defs/sourcedNullableNumber"
+        },
+        "price_usd": {
+          "$ref": "#/$defs/sourcedNullableNumber"
+        },
+        "reserve_in_usd": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "txns_h1": {
+          "properties": {
+            "buyers": {
+              "type": "integer"
+            },
+            "buys": {
+              "type": "integer"
+            },
+            "fetched_at": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "sellers": {
+              "type": "integer"
+            },
+            "sells": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "buys",
+            "sells",
+            "buyers",
+            "sellers",
+            "source",
+            "fetched_at"
+          ],
+          "type": "object"
+        },
+        "volume_usd_h1": {
+          "$ref": "#/$defs/sourcedNullableNumber"
+        }
+      },
+      "required": [
+        "price_usd",
+        "reserve_in_usd",
+        "fdv_usd",
+        "market_cap_usd",
+        "price_change_pct_h1",
+        "volume_usd_h1",
+        "txns_h1"
+      ],
+      "type": "object"
+    },
+    "onchain": {
+      "description": "Solana RPC jsonParsed mint account; probe-verified for spl-token and spl-token-2022 (extensions incl. tokenMetadata)",
+      "properties": {
+        "extensions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "freeze_authority": {
+          "description": "null = renounced",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mint_authority": {
+          "description": "null = renounced",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "program": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slot": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "supply_raw": {
+          "type": "string"
+        },
+        "top_holders": {
+          "description": "UNVERIFIED source: getTokenLargestAccounts is 429-prone on public RPC and includes pool vaults; prefer CoinGecko token-info holders if Analyst tier exposes it. Until verified, emit status=unavailable, never fabricate.",
+          "properties": {
+            "excludes_pool_vault": {
+              "type": "boolean"
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "unavailable",
+                "rate_limited"
+              ]
+            },
+            "top10_share_pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "program",
+        "mint_authority",
+        "freeze_authority",
+        "supply_raw",
+        "slot"
+      ],
+      "type": "object"
+    },
+    "pool": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "age_minutes": {
+          "$ref": "#/$defs/sourcedNullableNumber"
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dex_id": {
+          "examples": [
+            "meteora-dbc",
+            "raydium",
+            "pump-fun"
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "address",
+        "dex_id",
+        "created_at",
+        "age_minutes"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "properties": {
+        "attribution": {
+          "const": "Data by CoinGecko",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "fetched_at": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "name": {
+                "enum": [
+                  "coingecko_onchain_megafilter",
+                  "coingecko_onchain_new_pools",
+                  "geckoterminal_free",
+                  "coingecko_public",
+                  "solana_rpc"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "fetched_at"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sources",
+        "attribution"
+      ],
+      "type": "object"
+    },
+    "risk": {
+      "properties": {
+        "level": {
+          "enum": [
+            "green",
+            "yellow",
+            "red"
+          ]
+        },
+        "rules_fired": {
+          "items": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "red",
+                  "yellow",
+                  "green"
+                ]
+              },
+              "evidence": {
+                "description": "the concrete value that fired the rule",
+                "type": "string"
+              },
+              "rule_id": {
+                "examples": [
+                  "mint_authority_active",
+                  "freeze_authority_active",
+                  "reserve_under_1k_usd",
+                  "age_under_10m",
+                  "sell_buy_ratio_extreme",
+                  "copycat_symbol"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "rule_id",
+              "effect",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "level",
+        "rules_fired"
+      ],
+      "type": "object"
+    },
+    "token": {
+      "properties": {
+        "coingecko_coin_id": {
+          "description": "null = not listed on CoinGecko (expected for newborn pools)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decimals": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "image_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mint": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "symbol": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "mint",
+        "symbol",
+        "name",
+        "decimals"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "alerts",
+    "anchor",
+    "card_id",
+    "generated_at",
+    "impersonation",
+    "market",
+    "onchain",
+    "pool",
+    "provenance",
+    "risk",
+    "token"
+  ],
+  "title": "NewPoolBirthCertificate EvidenceCard v1 (2026-12-15)",
+  "type": "object"
+}
