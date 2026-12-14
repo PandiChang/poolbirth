@@ -1,0 +1,408 @@
+{
+  "source": "coingecko_onchain_megafilter",
+  "pools_seen": 60,
+  "pools_passing_filter": 31,
+  "pools_skipped_no_mint_proof": 0,
+  "filter": {
+    "min_reserve_usd": 1000.0,
+    "min_txns_h1": 20,
+    "min_age_minutes": 10.0
+  },
+  "cards": [
+    {
+      "generated_at": "2026-12-14T23:24:47Z",
+      "pool": {
+        "address": "7ox6k5j5E1kDxLfPXEpc85LkSK1xD23MxNBwoShdGpoP",
+        "name": "KKP / SOL",
+        "dex_id": "pump-fun",
+        "created_at": "2026-12-14T23:13:51Z",
+        "age_minutes": {
+          "value": 10.88,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        }
+      },
+      "token": {
+        "mint": "DSRtyhFyqs78swYdQnsZ1Bj26LtDBPi5wyHBokBspump",
+        "symbol": "KKP",
+        "name": "kikop",
+        "decimals": 6,
+        "coingecko_coin_id": null
+      },
+      "market": {
+        "price_usd": {
+          "value": 3.199768044e-06,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        },
+        "reserve_in_usd": {
+          "value": 2598.2659,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        },
+        "fdv_usd": {
+          "value": 6399.536088,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        },
+        "market_cap_usd": {
+          "value": null,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        },
+        "price_change_pct_h1": {
+          "value": 106.23,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        },
+        "volume_usd_h1": {
+          "value": 20.3466585357,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        },
+        "txns_h1": {
+          "buys": 14,
+          "sells": 8,
+          "buyers": 3,
+          "sellers": 3,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:47Z"
+        }
+      },
+      "onchain": {
+        "program": "spl-token-2022",
+        "mint_authority": null,
+        "freeze_authority": null,
+        "supply_raw": "2000000000000000",
+        "slot": 481590830,
+        "extensions": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "metadata_uri": "https://ipfs.io/ipfs/bafkreifvfjbnky4itxcb5egomub7wbwuoy4ngprlpb7jzjvmrqk6xarpoq",
+        "top_holders": {
+          "status": "unavailable",
+          "top10_share_pct": null,
+          "excludes_pool_vault": false
+        }
+      },
+      "risk": {
+        "level": "yellow",
+        "score": 30,
+        "rules_fired": [
+          {
+            "rule_id": "reserve_under_5k_usd",
+            "effect": "yellow",
+            "evidence": "reserve_in_usd=2598.2659"
+          },
+          {
+            "rule_id": "age_under_1h",
+            "effect": "yellow",
+            "evidence": "age_minutes=10.9"
+          },
+          {
+            "rule_id": "no_coingecko_coin_id",
+            "effect": "yellow",
+            "evidence": "coingecko_coin_id=null"
+          }
+        ]
+      },
+      "impersonation": {
+        "verdict": "insufficient_evidence",
+        "basis": [
+          "same_symbol_pools_on_page=0"
+        ],
+        "same_symbol_pool_count": 0,
+        "largest_reserve_usd": null,
+        "oldest_pool_created_at": null
+      },
+      "alerts": [],
+      "anchor": {
+        "status": "not_anchored",
+        "hash": "5b6b06fd7a94d7a00e51366755a8f1002cc78416cc568f3a2cfcd90b8a95980f",
+        "memo_tx_signature": null
+      },
+      "provenance": {
+        "attribution": "Data by CoinGecko",
+        "sources": [
+          {
+            "name": "coingecko_onchain_megafilter",
+            "fetched_at": "2026-12-14T23:24:47Z"
+          },
+          {
+            "name": "solana_rpc",
+            "fetched_at": "2026-12-14T23:24:47Z"
+          }
+        ]
+      },
+      "card_id": "5b6b06fd7a94d7a00e51366755a8f1002cc78416cc568f3a2cfcd90b8a95980f"
+    },
+    {
+      "generated_at": "2026-12-14T23:24:49Z",
+      "pool": {
+        "address": "2VC1GJL5QCLXibDqmSJY23cAkW7cWh7bj6j982hFSU33",
+        "name": "RSI / SOL",
+        "dex_id": "pump-fun",
+        "created_at": "2026-12-14T23:13:25Z",
+        "age_minutes": {
+          "value": 11.31,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        }
+      },
+      "token": {
+        "mint": "Ezf88QjAY7hHP8y88K1MhobYP9zCzH866gy9rXL9pump",
+        "symbol": "RSI",
+        "name": "Retarded Super Inu",
+        "decimals": 6,
+        "coingecko_coin_id": null
+      },
+      "market": {
+        "price_usd": {
+          "value": 2.252748402e-05,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        },
+        "reserve_in_usd": {
+          "value": 4712.9615,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        },
+        "fdv_usd": {
+          "value": 22527.48402,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        },
+        "market_cap_usd": {
+          "value": null,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        },
+        "price_change_pct_h1": {
+          "value": 341.19,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        },
+        "volume_usd_h1": {
+          "value": 18698.7170253539,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        },
+        "txns_h1": {
+          "buys": 569,
+          "sells": 233,
+          "buyers": 472,
+          "sellers": 160,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:49Z"
+        }
+      },
+      "onchain": {
+        "program": "spl-token-2022",
+        "mint_authority": null,
+        "freeze_authority": null,
+        "supply_raw": "972122752384757",
+        "slot": 481590837,
+        "extensions": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "metadata_uri": "https://j7m.io/metadata/9b1f79fefe0a4def.json",
+        "top_holders": {
+          "status": "unavailable",
+          "top10_share_pct": null,
+          "excludes_pool_vault": false
+        }
+      },
+      "risk": {
+        "level": "yellow",
+        "score": 30,
+        "rules_fired": [
+          {
+            "rule_id": "reserve_under_5k_usd",
+            "effect": "yellow",
+            "evidence": "reserve_in_usd=4712.9615"
+          },
+          {
+            "rule_id": "age_under_1h",
+            "effect": "yellow",
+            "evidence": "age_minutes=11.3"
+          },
+          {
+            "rule_id": "no_coingecko_coin_id",
+            "effect": "yellow",
+            "evidence": "coingecko_coin_id=null"
+          }
+        ]
+      },
+      "impersonation": {
+        "verdict": "likely_copycat",
+        "basis": [
+          "same_symbol_pools_on_page=3",
+          "deepest_same_symbol_pool_on_page"
+        ],
+        "same_symbol_pool_count": 3,
+        "largest_reserve_usd": 1460.5786,
+        "oldest_pool_created_at": "2026-12-14T23:13:03Z"
+      },
+      "alerts": [],
+      "anchor": {
+        "status": "not_anchored",
+        "hash": "7a97ad8b1ba86ea3e54ed5e10f740a39064c468942010323e927427c9e86ad20",
+        "memo_tx_signature": null
+      },
+      "provenance": {
+        "attribution": "Data by CoinGecko",
+        "sources": [
+          {
+            "name": "coingecko_onchain_megafilter",
+            "fetched_at": "2026-12-14T23:24:49Z"
+          },
+          {
+            "name": "solana_rpc",
+            "fetched_at": "2026-12-14T23:24:49Z"
+          }
+        ]
+      },
+      "card_id": "7a97ad8b1ba86ea3e54ed5e10f740a39064c468942010323e927427c9e86ad20"
+    },
+    {
+      "generated_at": "2026-12-14T23:24:51Z",
+      "pool": {
+        "address": "8AWMgNfTnWDFgaaQW7qZnjUWqgddKx36J9MaGZjqDr8G",
+        "name": "chonk / SOL",
+        "dex_id": "pump-fun",
+        "created_at": "2026-12-14T23:13:24Z",
+        "age_minutes": {
+          "value": 11.33,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        }
+      },
+      "token": {
+        "mint": "9c2Zu1dFxUv2xKUYQofYL4pZKDqDHD9yfFYfKqALpump",
+        "symbol": "chonk",
+        "name": "chonk",
+        "decimals": 6,
+        "coingecko_coin_id": null
+      },
+      "market": {
+        "price_usd": {
+          "value": 1.820839533e-06,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        },
+        "reserve_in_usd": {
+          "value": 1430.7272,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        },
+        "fdv_usd": {
+          "value": 1820.839533,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        },
+        "market_cap_usd": {
+          "value": null,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        },
+        "price_change_pct_h1": {
+          "value": -22.88,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        },
+        "volume_usd_h1": {
+          "value": 5497.7853888046,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        },
+        "txns_h1": {
+          "buys": 80,
+          "sells": 92,
+          "buyers": 65,
+          "sellers": 63,
+          "source": "coingecko_onchain_megafilter",
+          "fetched_at": "2026-12-14T23:24:51Z"
+        }
+      },
+      "onchain": {
+        "program": "spl-token-2022",
+        "mint_authority": null,
+        "freeze_authority": null,
+        "supply_raw": "1000000000000000",
+        "slot": 481590845,
+        "extensions": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "metadata_uri": "https://meta.uxento.io/data/8a072ffd-50fb-485e-b415-d58b9dcf10fd",
+        "top_holders": {
+          "status": "unavailable",
+          "top10_share_pct": null,
+          "excludes_pool_vault": false
+        }
+      },
+      "risk": {
+        "level": "yellow",
+        "score": 30,
+        "rules_fired": [
+          {
+            "rule_id": "reserve_under_5k_usd",
+            "effect": "yellow",
+            "evidence": "reserve_in_usd=1430.7272"
+          },
+          {
+            "rule_id": "age_under_1h",
+            "effect": "yellow",
+            "evidence": "age_minutes=11.3"
+          },
+          {
+            "rule_id": "no_coingecko_coin_id",
+            "effect": "yellow",
+            "evidence": "coingecko_coin_id=null"
+          }
+        ]
+      },
+      "impersonation": {
+        "verdict": "insufficient_evidence",
+        "basis": [
+          "same_symbol_pools_on_page=0"
+        ],
+        "same_symbol_pool_count": 0,
+        "largest_reserve_usd": null,
+        "oldest_pool_created_at": null
+      },
+      "alerts": [],
+      "anchor": {
+        "status": "not_anchored",
+        "hash": "86c59b553e4ce2ea6eaea6e45191043f205a1bf89d42c1f3f199e3a564ed20be",
+        "memo_tx_signature": null
+      },
+      "provenance": {
+        "attribution": "Data by CoinGecko",
+        "sources": [
+          {
+            "name": "coingecko_onchain_megafilter",
+            "fetched_at": "2026-12-14T23:24:51Z"
+          },
+          {
+            "name": "solana_rpc",
+            "fetched_at": "2026-12-14T23:24:51Z"
+          }
+        ]
+      },
+      "card_id": "86c59b553e4ce2ea6eaea6e45191043f205a1bf89d42c1f3f199e3a564ed20be"
+    }
+  ],
+  "anchor_check": {
+    "status": "not_anchored",
+    "hash": "5b6b06fd7a94d7a00e51366755a8f1002cc78416cc568f3a2cfcd90b8a95980f",
+    "memo": "poolbirth:v1:5b6b06fd7a94d7a00e51366755a8f1002cc78416cc568f3a2cfcd90b8a95980f",
+    "memo_program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+    "devnet_health": "ok",
+    "memo_tx_signature": null
+  },
+  "rounds_run": 1,
+  "unique_pools_carded": 3
+}
